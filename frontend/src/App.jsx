@@ -17,7 +17,7 @@ export default function App() {
   const [apiStatus, setApiStatus] = useState("Checking API…");
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/health")
+    fetch(`${import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}/health`)
       .then((response) => {
         if (!response.ok) throw new Error("API unavailable");
         return response.json();
